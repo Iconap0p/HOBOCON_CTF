@@ -51,6 +51,9 @@ Low-priv user: `conductor` / `password1` (`conductor@hobocon.local`)
 
 Every major vulnerability now yields a `HOBOCON{...}` flag on successful exploitation. The security-question *gatekeeper* answers (year/Bird.Law/moose) stay hashed in the plugin source so reading the file directly doesn't leak them — but the flags themselves are plaintext at their discovery point, since that's the reward.
 
+<details>
+  <summary>Flags found inside</summary>
+  
 | Flag | Found via |
 |---|---|
 | `HOBOCON{sq1_1nj3ct10n_1s_st1ll_a_th1ng}` | SQLi — UNION-based extraction from `wp_ctf_secrets` |
@@ -65,6 +68,9 @@ Every major vulnerability now yields a `HOBOCON{...}` flag on successful exploit
 | `HOBOCON{b4ckup_f1l3s_ar3_f0r3v3r}` | Leaked backup file — sitting in `wp-config.php.bak` |
 | `HOBOCON{s3cur1ty_qu3st10ns_ar3_a_myth}` | The full chain — IDOR → blog riddles → password reset → `hobo_admin` login |
 | `HOBOCON{cv3_2020_25213_l3g3nds_n3v3r_d13}` | WP File Manager CVE-2020-25213 — read `/var/www/flag_wpfm.txt` via the connector exploit |
+
+  
+</details>
 
 ## Community lore posts (and a chained challenge)
 
